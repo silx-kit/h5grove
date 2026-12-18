@@ -1,7 +1,5 @@
 """Helpers for usage with `Tornado <https://www.tornadoweb.org>`_"""
 
-from __future__ import annotations
-
 from pathlib import Path
 from typing import Any
 

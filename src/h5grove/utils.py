@@ -1,9 +1,6 @@
-from __future__ import annotations
-
-import os.path
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from os.path import basename
+from os.path import abspath, basename
 from pathlib import Path
 from typing import Any
 
@@ -422,8 +419,8 @@ def open_file_with_error_fallback(
 def resolve_file_path(
     base_dir: str, file: str, create_error: Callable[[int, str], Exception]
 ) -> Path:
-    base_dir_path = Path(os.path.abspath(base_dir))
-    file_path = Path(os.path.abspath(base_dir_path / file))
+    base_dir_path = Path(abspath(base_dir))
+    file_path = Path(abspath(base_dir_path / file))
 
     if not file_path.is_relative_to(base_dir_path):
         raise create_error(403, "Cannot access this file")
