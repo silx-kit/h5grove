@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import os
+from pathlib import Path
 from typing import Any
 
 from tornado.web import HTTPError, MissingArgumentError, RequestHandler
@@ -15,7 +15,7 @@ from .content import (
     get_list_of_paths,
 )
 from .encoders import Response, encode
-from .utils import parse_bool_arg
+from .utils import parse_bool_arg, resolve_file_path
 
 __all__ = [
     "RootHandler",
@@ -46,7 +46,7 @@ class BaseHandler(RequestHandler):
 
         path = self.get_query_argument("path", None, strip=False)
 
-        full_file_path = os.path.join(self.base_dir, file_path)
+        full_file_path = resolve_file_path(self.base_dir, file_path, create_error)
 
         response = self.get_response(
             full_file_path, path, self.get_query_argument("resolve_links", None)
@@ -59,7 +59,7 @@ class BaseHandler(RequestHandler):
         self.finish()
 
     def get_response(
-        self, full_file_path: str, path: str | None, resolve_links: str | None
+        self, full_file_path: str | Path, path: str | None, resolve_links: str | None
     ) -> Response:
         raise NotImplementedError
 
@@ -84,7 +84,7 @@ class RootHandler(BaseHandler):
 
 class ContentHandler(BaseHandler):
     def get_response(
-        self, full_file_path: str, path: str | None, resolve_links: str | None
+        self, full_file_path: str | Path, path: str | None, resolve_links: str | None
     ) -> Response:
         with get_content_from_file(
             full_file_path, path, create_error, resolve_links
@@ -146,7 +146,7 @@ class StatisticsHandler(ContentHandler):
 
 class PathsHandler(BaseHandler):
     def get_response(
-        self, full_file_path: str, path: str | None, resolve_links: str | None
+        self, full_file_path: str | Path, path: str | None, resolve_links: str | None
     ) -> Response:
         with get_list_of_paths(
             full_file_path, path, create_error, resolve_links

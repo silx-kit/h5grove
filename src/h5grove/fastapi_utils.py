@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os.path
 from collections.abc import Callable
 
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -16,6 +15,7 @@ from .content import (
     get_list_of_paths,
 )
 from .encoders import encode
+from .utils import resolve_file_path
 
 __all__ = [
     "router",
@@ -63,7 +63,7 @@ class H5GroveException(Exception):
         self.message = message
 
 
-def create_error(status_code, message):
+def create_error(status_code: int, message: str):
     return H5GroveException(status_code, message)
 
 
@@ -76,8 +76,13 @@ async def h5grove_exception_handler(request: Request, exc: H5GroveException):
     )
 
 
-async def add_base_path(file):
-    return os.path.join(settings.base_dir, file) if settings.base_dir else file
+async def add_base_path(file: str):
+    if not settings.base_dir:
+        raise create_error(
+            500, "Base directory must be set to serve files. Check the server settings."
+        )
+
+    return resolve_file_path(settings.base_dir, file, create_error)
 
 
 @router.api_route("/", methods=["GET", "HEAD"])

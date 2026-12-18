@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import os
 from collections.abc import Callable, Mapping
+from pathlib import Path
 from typing import Any
 
 from flask import Blueprint, Request, Response, current_app, request
@@ -16,7 +16,7 @@ from .content import (
     get_list_of_paths,
 )
 from .encoders import encode
-from .utils import parse_bool_arg
+from .utils import parse_bool_arg, resolve_file_path
 
 __all__ = [
     "root_route",
@@ -40,12 +40,12 @@ def make_encoded_response(
     return response
 
 
-def get_filename(a_request: Request) -> str:
+def get_filename(a_request: Request) -> Path:
     file_path = a_request.args.get("file")
     if file_path is None:
         raise KeyError("File argument is required")
 
-    return os.path.join(current_app.config["H5_BASE_DIR"], file_path)
+    return resolve_file_path(current_app.config["H5_BASE_DIR"], file_path, create_error)
 
 
 def create_error(status_code: int, message: str):
