@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os.path
 from collections.abc import Callable
 
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -76,7 +77,7 @@ async def h5grove_exception_handler(request: Request, exc: H5GroveException):
 
 
 async def add_base_path(file):
-    return f"{settings.base_dir}/{file}" if settings.base_dir else file
+    return os.path.join(settings.base_dir, file) if settings.base_dir else file
 
 
 @router.api_route("/", methods=["GET", "HEAD"])
