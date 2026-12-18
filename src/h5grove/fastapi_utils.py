@@ -1,7 +1,5 @@
 """Helpers for usage with `FastAPI <https://fastapi.tiangolo.com/>`_"""
 
-from __future__ import annotations
-
 from collections.abc import Callable
 
 from fastapi import APIRouter, Depends, Query, Request, Response

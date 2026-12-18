@@ -1,7 +1,5 @@
 """Base class for testing with different servers"""
 
-from __future__ import annotations
-
 import os
 import stat
 from collections.abc import Generator

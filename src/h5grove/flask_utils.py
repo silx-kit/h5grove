@@ -1,7 +1,5 @@
 """Helpers for usage with `Flask <https://flask.palletsprojects.com/>`_"""
 
-from __future__ import annotations
-
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any

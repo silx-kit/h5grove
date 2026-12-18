@@ -1,7 +1,5 @@
 """Test flask_utils blueprint with Flask testing"""
 
-from __future__ import annotations
-
 import pathlib
 from collections.abc import Callable
 

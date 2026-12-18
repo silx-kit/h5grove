@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import io
 import numbers
 from collections.abc import Callable

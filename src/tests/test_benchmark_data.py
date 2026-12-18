@@ -1,7 +1,5 @@
 """Benchmark data requests with server apps in example/ folder"""
 
-from __future__ import annotations
-
 import pathlib
 from collections.abc import Generator
 from urllib.parse import urlencode
