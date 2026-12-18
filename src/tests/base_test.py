@@ -763,3 +763,15 @@ class BaseTestEndpoints:
         server.assert_error_code(
             f"/data?file={filename}&path=/empty&format={format_arg}", 422
         )
+
+    def test_serving_absolute_paths(self, server):
+        filename = "test.h5"
+        path = "/dset"
+        absolute_path = (server.served_directory / filename).absolute()
+
+        with h5py.File(absolute_path, mode="w") as h5file:
+            h5file["dset"] = 10
+
+        for endpoint in ["attr", "meta", "data", "stats"]:
+            response = server.get(f"/{endpoint}?file={absolute_path}&path={path}")
+            assert response.status == 200
