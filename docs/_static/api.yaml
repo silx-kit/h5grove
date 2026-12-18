@@ -481,10 +481,10 @@ components:
 
   responses:
     "403":
-      description: The file or the entity is not allowed to be read.
+      description: The file or the entity is not allowed to be read or the file resolves outside the served base directory.
     "404":
       description: The file was not found or the queried path does not exist in the file.
     "422":
       description: A query argument is invalid.
     "500":
-      description: The h5py entity type is not supported.
+      description: The h5py entity type is not supported or the server is not configured properly.

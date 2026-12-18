@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import stat
 from collections.abc import Generator
+from pathlib import Path
 from urllib.parse import urlencode
 
 import h5py
@@ -806,3 +807,18 @@ class BaseTestEndpoints:
         for endpoint in ["attr", "meta", "data", "stats"]:
             response = server.get(f"/{endpoint}?file={absolute_path}&path={path}")
             assert response.status == 200
+
+    def test_403_when_serving_paths_outside_base_dir(self, server, tmpdir):
+        file_dir = Path(tmpdir)
+        assert server.served_directory != file_dir
+
+        absolute_path = file_dir / "test.h5"
+
+        for endpoint in ["attr", "meta", "data", "paths", "stats"]:
+            server.assert_error_code(f"/{endpoint}?file={absolute_path}&path=/", 403)
+
+        relative_outside_served_dir = server.served_directory / ".." / "test.h5"
+        for endpoint in ["attr", "meta", "data", "paths", "stats"]:
+            server.assert_error_code(
+                f"/{endpoint}?file={relative_outside_served_dir}&path=/", 403
+            )
