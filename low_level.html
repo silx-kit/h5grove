@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>h5grove reference &#8212; h5grove 4.0.0 documentation</title>
+    <title>h5grove reference &#8212; h5grove 5.0.0rc0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
-    <script src="_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="_static/documentation_options.js?v=fbfaed08"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -27,7 +27,7 @@
         <li class="right" >
           <a href="integration.html" title="Integration in an existing application"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">h5grove 4.0.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">h5grove 5.0.0rc0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">h5grove reference</a></li> 
       </ul>
     </div>  
@@ -86,7 +86,7 @@ This handles external/soft link resolution and dataset decompression.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>)</p></li>
-<li><p><strong>link</strong> (<em>h5py.ExternalLink</em>)</p></li>
+<li><p><strong>link</strong> (<em>ExternalLink</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -139,7 +139,7 @@ This handles external/soft link resolution and dataset decompression.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>)</p></li>
-<li><p><strong>link</strong> (<em>h5py.SoftLink</em>)</p></li>
+<li><p><strong>link</strong> (<em>SoftLink</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -211,7 +211,7 @@ This handles external/soft link resolution and dataset decompression.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>selection</strong> (<em>TypeAliasForwardRef</em><em>(</em><em>'h5grove.models.Selection'</em><em>) </em><em>| </em><em>None</em>) – Slicing information</p></li>
+<li><p><strong>selection</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>slice</em><em> | </em><em>tuple</em><em>[</em><em>slice</em><em> | </em><em>int</em><em>, </em><em>...</em><em>] </em><em>| </em><em>None</em>) – Slicing information</p></li>
 <li><p><strong>flatten</strong> (<em>bool</em>) – True to flatten the returned array</p></li>
 <li><p><strong>dtype</strong> (<em>str</em><em> | </em><em>None</em>) – Data type conversion query parameter
 - <cite>origin</cite> (default): No conversion
@@ -227,7 +227,7 @@ This handles external/soft link resolution and dataset decompression.</p>
 <dd><p>Statistics on the data. Providing a selection will compute stats only on the selected slice.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>selection</strong> (<em>TypeAliasForwardRef</em><em>(</em><em>'h5grove.models.Selection'</em><em>) </em><em>| </em><em>None</em>) – NumPy-like indexing to define a selection as a slice</p>
+<dd class="field-odd"><p><strong>selection</strong> (<em>str</em><em> | </em><em>int</em><em> | </em><em>slice</em><em> | </em><em>tuple</em><em>[</em><em>slice</em><em> | </em><em>int</em><em>, </em><em>...</em><em>] </em><em>| </em><em>None</em>) – NumPy-like indexing to define a selection as a slice</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Stats</em></p>
@@ -272,8 +272,8 @@ This handles external/soft link resolution and dataset decompression.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>path</strong> (<em>str</em>)</p></li>
-<li><p><strong>h5py_entity</strong> (<em>h5py.Group</em>)</p></li>
-<li><p><strong>h5file</strong> (<em>h5py.File</em>)</p></li>
+<li><p><strong>h5py_entity</strong> (<em>Group</em>)</p></li>
+<li><p><strong>h5file</strong> (<em>File</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -631,7 +631,7 @@ This handles external/soft link resolution and dataset decompression.</p>
         <li class="right" >
           <a href="integration.html" title="Integration in an existing application"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">h5grove 4.0.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">h5grove 5.0.0rc0 documentation</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">h5grove reference</a></li> 
       </ul>
     </div>
