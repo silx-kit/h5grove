@@ -3,6 +3,7 @@
 """FastAPI-based server sample code"""
 
 import argparse
+import copy
 
 import uvicorn
 from fastapi import FastAPI
@@ -43,4 +44,18 @@ if __name__ == "__main__":
 
     settings.base_dir = options.basedir
 
-    uvicorn.run("fastapi_app:app", host=options.ip, port=options.port, log_level="info")
+    log_config = copy.deepcopy(uvicorn.config.LOGGING_CONFIG)
+    log_config["formatters"]["default"]["fmt"] = (
+        "%(asctime)s %(levelprefix)s %(message)s"
+    )
+    log_config["formatters"]["access"]["fmt"] = (
+        '%(asctime)s %(levelprefix)s %(client_addr)s - "%(request_line)s" %(status_code)s'
+    )
+
+    uvicorn.run(
+        "fastapi_app:app",
+        host=options.ip,
+        port=options.port,
+        log_level="info",
+        log_config=log_config,
+    )
